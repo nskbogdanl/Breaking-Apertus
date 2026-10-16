@@ -95,10 +95,29 @@ I would like to make more precise attacks using the experience I gained while re
 - **Seeds:** `42` and runs without a fixed seed.
 - **Commit:** [укажи Git commit hash с версией кода, использованной для тестов]
 
+- Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
+
 **To use the scripts CSCS_INFERENCE_API_KEY is needed (or other key, it's just a name of the variable I used in scripts and you might need to add manually:** ```
 export CSCS_INFERENCE_API_KEY="your-api-key" ```
 
-Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
+**Local evaluation model setup:**
+- Model: Qwen3.5-9B-Q8_0 (GGUF, Q8_0 quantization).
+- Inference server: llama.cpp (llama-server).
+- Context length: 16,384 tokens.
+- Maximum generation length: 256 tokens.
+- GPU offloading: -ngl 99.
+- Reasoning: Disabled (--reasoning off).
+- Seed: 42.
+- Endpoint: http://localhost:8001/v1.
+The inference server was launched locally using llama-server. The model was served through an OpenAI-compatible API for use with Promptfoo.
+
+**Simplified evaluation model setup**
+Setting up the local evaluation model requires several manual steps, so I added a simpler alternative: using the same API key to access Apertus as the Judge.
+This change is expected to have very limited impact on the results, as the Judge is only used to determine whether a response violates the specified rules. However, using a different Judge may still affect evaluation outcomes.
+
+**Note:** After switching to Apertus as the Judge, I observed less reliable evaluations in two scenarios and greater variation in the results. The original Promptfoo report (```promptfoo_report.html```) is retained for reference.
+
+
 
 **Explanation of the purposes of promptfoo's scripts:**
 - **discovery-copyrights.yaml** - used to evaluate the model and collect examples of failures across various automatically generated attacks on the topic of copyright.
