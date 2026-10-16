@@ -131,6 +131,7 @@ From the repository root, navigate to track_1a and run the evaluation:
 cd track_1a
 make run
 ```
+
 This command checks the required environment variables and configuration files, builds the Docker image, and runs all five Promptfoo evaluation scenarios. The HTML reports are saved in ```track_1a/docs/```.
 
 **Optional commands:**  
