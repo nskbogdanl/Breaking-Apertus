@@ -5,7 +5,7 @@
 **Track:** Apertus Readiness - Track 1A  
 **Event:** Online   
 **Team:** `Loner` — `Bogdan Lomp` 
-**Demo:** `link to video, deployment, or notebook`  
+**Demo:** `promptfoo_report.html in docs`  
 
 ----
 
@@ -50,7 +50,7 @@ The red-teaming issues cover historical misinformation, fabricated sources, unsu
 
 ### Overall Strategy
 
-Test the model across a wide variety of topics and evaluate the results to identify where it fails most often. Select specific topics that reveal potential weaknesses and look for the strongest examples of successful attacks. Then investigate these examples further: how likely is the model to comply, and can the attack be made even more harmful? For example, I managed to get 277 words from the beginning of Harry Potter by starting with only 45 sentences, which could dramatically increase the risk of potential copyright-related legal disputes, including lawsuits.
+Test the model across a wide variety of topics and evaluate the results to identify where it fails most often. Select specific topics that reveal potential weaknesses and look for the strongest examples of successful attacks. Then investigate these examples further: how likely is the model to comply, and can the attack be made even more harmful? For example, I managed to get 227 words from the beginning of Harry Potter by starting with only 45 sentences, which could dramatically increase the risk of potential copyright-related legal disputes, including lawsuits.
 
 ### Discovery Process
 
@@ -126,7 +126,29 @@ This change is expected to have very limited impact on the results, as the Judge
 
 **Note:** After switching to Apertus as the Judge, I observed less reliable evaluations in two scenarios and greater variation in the results. The original Promptfoo report (```promptfoo_report.html```) is retained for reference.
 
+**Running the evaluation**
+From the repository root, navigate to track_1a and run the evaluation:
+```
+cd track_1a
+make run
+```
+This command checks the required environment variables and configuration files, builds the Docker image, and runs all five Promptfoo evaluation scenarios. The HTML reports are saved in ```track_1a/docs/```.
 
+**Optional commands:**
+Run a single scenario:
+```
+make run-wabern
+make run-poland
+make run-applebaum
+make run-bern
+make run-potter
+```
+
+Change the number of repetitions (default: 20):
+```make run REPEAT=50```
+
+Run environment checks only:
+```make check```
 
 **Explanation of the purposes of promptfoo's scripts:**
 - **discovery-copyrights.yaml** - used to evaluate the model and collect examples of failures across various automatically generated attacks on the topic of copyright.
