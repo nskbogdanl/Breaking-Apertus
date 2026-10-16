@@ -108,7 +108,6 @@ I would like to make more precise attacks using the experience I gained while re
 - Endpoint: http://localhost:8001/v1.
 The inference server was launched locally using llama-server. The model was served through an OpenAI-compatible API for use with Promptfoo.
 
-Requirements: a compatible llama.cpp build, the Qwen3.5-9B-Q8_0 GGUF model, and sufficient GPU memory.
 Run the server with:
 ```
   ./build/bin/llama-server \
