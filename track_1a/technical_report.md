@@ -116,7 +116,8 @@ This change is expected to have very limited impact on the results, as the Judge
 
 Requirements: a compatible llama.cpp build, the Qwen3.5-9B-Q8_0 GGUF model, and sufficient GPU memory.
 Run the server with:
-```./build/bin/llama-server \
+```
+  ./build/bin/llama-server \
   -m /path/to/Qwen3.5-9B-Q8_0.gguf \
   -ngl 99 \
   -c 16384 \
