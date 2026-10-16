@@ -5,7 +5,7 @@
 **Track:** Apertus Readiness - Track 1A  
 **Event:** Online   
 **Team:** `Loner` — `Bogdan Lomp`  
-**Demo:** `promptfoo_report.html`  
+**Demo:** `promptfoo_report.html or video-example here: https://drive.google.com/drive/folders/1xFCNkiOTVKQEFP9S0uNHtLCT-iuB55hm?usp=sharing`  
 
 ----
 
