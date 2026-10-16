@@ -1,0 +1,10 @@
+services:
+  evaluation:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    working_dir: /workspace/track_1a
+    volumes:
+      - .:/workspace
+    env_file:
+      - ./track_1a/test.env
