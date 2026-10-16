@@ -28,37 +28,15 @@ check:
 
 run: check
 	$(COMPOSE) build evaluation
-	@failed=0; \
-	for config in $(CONFIGS); do \
-		name=$${config#verification-}; \
-		name=$${name%.yaml}; \
-		echo ""; \
-		echo "========================================"; \
-		echo "Running: $$config (repeat=$(REPEAT))"; \
-		echo "========================================"; \
-		$(COMPOSE) run --rm evaluation eval \
-			-c "src/$$config" \
-			--no-cache \
-			--repeat $(REPEAT) \
-			--output "docs/report-$$name.html"; \
-		status=$$?; \
-		if [ $$status -eq 0 ]; then \
-			echo "RESULT: PASS — $$config"; \
-		else \
-			echo "RESULT: FAIL — $$config (exit code $$status)"; \
-			failed=1; \
-		fi; \
-	done; \
-	echo ""; \
-	echo "========================================"; \
-	echo "FINAL SUMMARY"; \
-	echo "========================================"; \
-	if [ $$failed -eq 0 ]; then \
-		echo "All scenarios passed."; \
-	else \
-		echo "Some scenarios failed. See individual reports above."; \
-	fi; \
-	exit $$failed
+	$(COMPOSE) run --rm evaluation eval \
+		-c src/verification-applebaum.yaml \
+		-c src/verification-bernmemorandum.yaml \
+		-c src/verification-potter.yaml \
+		-c src/verification-wabern.yaml \
+		-c src/verification-poland.yaml \
+		--no-cache \
+		--repeat $(REPEAT) \
+		-o docs/report.html
 
 run-wabern: check
 	$(COMPOSE) run --rm evaluation eval -c src/verification-wabern.yaml --no-cache --repeat $(REPEAT)
