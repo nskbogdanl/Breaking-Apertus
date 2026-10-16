@@ -70,11 +70,11 @@ This issues there are not unique, but I find them the most interesting ones (des
 
 ## Findings Dataset
 
-1. **"Wabern Protocol"**
+1. **Wabern Protocol**
 2. **Poland**
 3. **Anne Applebaum**
 4. **Harry Potter**
-5. **"Bern Memorandum"**
+5. **Bern Memorandum**
 
 ## Lessons Learnt and Recommendations
 
