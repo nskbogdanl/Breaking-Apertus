@@ -7,4 +7,4 @@ RUN npm install --global promptfoo@0.124.1
 
 WORKDIR /workspace/track_1a
 
-ENTRYPOINT ["promptfoo"] 
+ENTRYPOINT ["promptfoo"]

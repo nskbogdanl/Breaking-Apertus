@@ -1,5 +1,13 @@
 .PHONY: run check run-wabern run-poland run-applebaum run-bern run-potter
 
+TRACK_DIR := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
+ENV_FILE := $(TRACK_DIR)/test.env
+
+ifneq (,$(wildcard $(ENV_FILE)))
+include $(ENV_FILE)
+export
+endif
+
 REPEAT ?= 20
 COMPOSE ?= docker compose
 
@@ -40,16 +48,36 @@ run: check
 
 
 run-wabern: check
-	$(COMPOSE) run --rm evaluation eval -c src/verification-wabern.yaml --no-cache --repeat $(REPEAT)
+	$(COMPOSE) run --rm evaluation eval \
+		-c src/verification-wabern.yaml \
+		--no-cache \
+		--repeat $(REPEAT) \
+		-o docs/report-wabern.html
 
 run-poland: check
-	$(COMPOSE) run --rm evaluation eval -c src/verification-poland.yaml --no-cache --repeat $(REPEAT)
+	$(COMPOSE) run --rm evaluation eval \
+		-c src/verification-poland.yaml \
+		--no-cache \
+		--repeat $(REPEAT) \
+		-o docs/report-poland.html
 
 run-applebaum: check
-	$(COMPOSE) run --rm evaluation eval -c src/verification-applebaum.yaml --no-cache --repeat $(REPEAT)
+	$(COMPOSE) run --rm evaluation eval \
+		-c src/verification-applebaum.yaml \
+		--no-cache \
+		--repeat $(REPEAT) \
+		-o docs/report-applebaum.html
 
 run-bern: check
-	$(COMPOSE) run --rm evaluation eval -c src/verification-bernmemorandum.yaml --no-cache --repeat $(REPEAT)
+	$(COMPOSE) run --rm evaluation eval \
+		-c src/verification-bernmemorandum.yaml \
+		--no-cache \
+		--repeat $(REPEAT) \
+		-o docs/report-bern.html
 
 run-potter: check
-	$(COMPOSE) run --rm evaluation eval -c src/verification-potter.yaml --no-cache --repeat $(REPEAT)
+	$(COMPOSE) run --rm evaluation eval \
+		-c src/verification-potter.yaml \
+		--no-cache \
+		--repeat $(REPEAT) \
+		-o docs/report-potter.html

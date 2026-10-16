@@ -126,9 +126,8 @@ This change is expected to have very limited impact on the results, as the Judge
 **Note:** After switching to Apertus as the Judge, I observed less reliable evaluations in two scenarios and greater variation in the results. The original Promptfoo report (```promptfoo_report.html```) is retained for reference.
 
 **Running the evaluation**
-From the repository root, navigate to track_1a and run the evaluation:
+From the repository root or track_1a and run the evaluation:
 ```bash
-cd track_1a
 make run
 ```
 
