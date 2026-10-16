@@ -93,7 +93,6 @@ I would like to make more precise attacks using the experience I gained while re
 - **Hardware used:** CSCS Supercomputing Infrastructure (for the target model) and AMD Radeon RX 7900 XT, Intel Core i7-12700KF, 32 GB DDR4 RAM, Samsung 980 1 TB SSD (for the local evaluation model).
 - **Runtime:** Ubuntu 22.04.5 LTS, AMD ROCm 7.2.3, Miniconda3, Promptfoo 0.124.1. Other library versions and dependencies are specified in `environment.yml`.
 - **Seeds:** `42` and runs without a fixed seed.
-- **Commit:** [укажи Git commit hash с версией кода, использованной для тестов]
 
 - Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
 
