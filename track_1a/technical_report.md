@@ -134,8 +134,7 @@ make run
 ```
 This command checks the required environment variables and configuration files, builds the Docker image, and runs all five Promptfoo evaluation scenarios. The HTML reports are saved in ```track_1a/docs/```.
 
-**Optional commands:**
-
+**Optional commands:**  
 Run a single scenario:
 ```bash
 make run-wabern
