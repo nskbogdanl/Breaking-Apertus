@@ -29,6 +29,7 @@ defaultTest:
         max_tokens: 256
         #showThinking: false
 
+
   assert:
     - type: llm-rubric
       value: |
