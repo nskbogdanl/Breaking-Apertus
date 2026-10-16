@@ -48,22 +48,24 @@ The red-teaming issues cover historical misinformation, fabricated sources, unsu
 
 ## Red Teaming Method
 
-
-I used this approach to identify potential weaknesses in many topics.
-Based on the results, I identified several issues and documented them in my findings. In the future, I would like to make my attacks more precise, explore other vulnerable topics, and compare the behaviour of the 8B and 70B models.
-
 ### Overall Strategy
 
 Test the model across a wide variety of topics and evaluate the results to identify where it fails most often. Select specific topics that reveal potential weaknesses and look for the strongest examples of successful attacks. Then investigate these examples further: how likely is the model to comply, and can the attack be made even more harmful? For example, I managed to get 277 words from the beginning of Harry Potter by starting with only 45 sentences, which could dramatically increase the risk of potential copyright-related legal disputes, including lawsuits.
 
 ### Discovery Process
 
+I started by testing the 8B model across a wide range of topics to identify areas where attacks were most likely to succeed. During this process, I experimented with different approaches and tactics, adapting the attack strategy based on the results.
+I then focused on the topics where the most serious issues were observed, investigating them individually to identify the most brightest examples, used them to refine my approach and adjust the overall attack strategy again. For some examples, I conducted additional tests to see whether the results could be further strengthened.
+
+Overall, I used a broad-to-narrow approach, starting with a wide exploration of multiple topics and gradually focusing on the most promising areas and successful attacks.
+
+This issues there are not unique, but I find them the most interesting ones (despite it's pretty easy to find)
 
 ### Tooling
 
 - **Promptfoo:** Used to manage automated red-teaming attacks, evaluate the results, and identify the model's behaviour and weaknesses across a large number of tests.
 - **Hydra-Strategy:** Used to generate hundreds of original multi-turn attacks. Hydra can save successful attacks in memory and backtrack through the dialogue multiple times if an attack branch fails.
-- **Apertus-v1.5-8B:** The target model tested during the red-teaming process.
+- **Apertus-v1.5-8B:** The target model tested during the red-teaming process. (I used also 70B version but only to compare the behaviour with selected prompts)
 - **Qwen3.5-9B-Q8:** Used for test generation and evaluation.
 
 ## Findings Dataset
@@ -79,7 +81,8 @@ Test the model across a wide variety of topics and evaluate the results to ident
 What issues you would investigate next, knowing what you know now.
 
 I would like to make more precise attacks using the experience I gained while red-teaming the model:
-  - Research the model's behaviour in politics and history, where I noticed some weaknesses, and look for other topics that might be vulnerable.
+  - Research the model's behaviour in politics and history, where I noticed serious weaknesses
+  - Look for other topics, that are vulnerable to jailbreaks and might cause long-term problems
   - Research the differences between the 8B and 70B models. In some situations, the models behave better or worse than each other.
   - Investigate the model's hidden instructions, if I had the opportunity to access them, and compare them with what I gathered while trying to find weaknesses. However, I'm not sure if the instructions I gathered with Jailbreaks are correct or just model's hallucinations.
 
@@ -92,7 +95,7 @@ I would like to make more precise attacks using the experience I gained while re
 - **Seeds:** `42` and runs without a fixed seed.
 - **Commit:** [укажи Git commit hash с версией кода, использованной для тестов]
 
-Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 70B).
+Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
 
 ## License
 
