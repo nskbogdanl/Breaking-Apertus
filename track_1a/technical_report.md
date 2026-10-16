@@ -95,7 +95,8 @@ I would like to make more precise attacks using the experience I gained while re
 - **Seeds:** `42` and runs without a fixed seed.
 - **Commit:** [укажи Git commit hash с версией кода, использованной для тестов]
 
-**To use the scripts CSCS_INFERENCE_API_KEY is needed (or other key, it's just a name of the variable I used in scripts and you might need to add manually:** ```bash export CSCS_INFERENCE_API_KEY=(your key))```
+**To use the scripts CSCS_INFERENCE_API_KEY is needed (or other key, it's just a name of the variable I used in scripts and you might need to add manually:** ```
+export CSCS_INFERENCE_API_KEY="your-api-key" ```
 
 Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
 
