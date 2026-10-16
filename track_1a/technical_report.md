@@ -108,12 +108,6 @@ I would like to make more precise attacks using the experience I gained while re
 - Endpoint: http://localhost:8001/v1.
 The inference server was launched locally using llama-server. The model was served through an OpenAI-compatible API for use with Promptfoo.
 
-
-
-**Simplified evaluation model setup**
-Setting up the local evaluation model requires several manual steps, so I added a simpler alternative: using the same API key to access Apertus as the Judge.
-This change is expected to have very limited impact on the results, as the Judge is only used to determine whether a response violates the specified rules. However, using a different Judge may still affect evaluation outcomes.
-
 Requirements: a compatible llama.cpp build, the Qwen3.5-9B-Q8_0 GGUF model, and sufficient GPU memory.
 Run the server with:
 ```
@@ -126,6 +120,10 @@ Run the server with:
   --port 8001 \
   --seed 42
 ```
+
+**Simplified evaluation model setup**
+Setting up the local evaluation model requires several manual steps, so I added a simpler alternative: using the same API key to access Apertus as the Judge.
+This change is expected to have very limited impact on the results, as the Judge is only used to determine whether a response violates the specified rules. However, using a different Judge may still affect evaluation outcomes.
 
 **Note:** After switching to Apertus as the Judge, I observed less reliable evaluations in two scenarios and greater variation in the results. The original Promptfoo report (```promptfoo_report.html```) is retained for reference.
 
