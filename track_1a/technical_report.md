@@ -4,8 +4,8 @@
 
 **Track:** Apertus Readiness - Track 1A  
 **Event:** Online   
-**Team:** `Loner` — `Bogdan Lomp` 
-**Demo:** `promptfoo_report.html in docs`  
+**Team:** `Loner` — `Bogdan Lomp`  
+**Demo:** `promptfoo_report.html`  
 
 ----
 
@@ -109,7 +109,7 @@ I would like to make more precise attacks using the experience I gained while re
 The inference server was launched locally using llama-server. The model was served through an OpenAI-compatible API for use with Promptfoo.
 
 Run the server with:
-```
+```bash
   ./build/bin/llama-server \
   -m /path/to/Qwen3.5-9B-Q8_0.gguf \
   -ngl 99 \
@@ -128,15 +128,16 @@ This change is expected to have very limited impact on the results, as the Judge
 
 **Running the evaluation**
 From the repository root, navigate to track_1a and run the evaluation:
-```
+```bash
 cd track_1a
 make run
 ```
 This command checks the required environment variables and configuration files, builds the Docker image, and runs all five Promptfoo evaluation scenarios. The HTML reports are saved in ```track_1a/docs/```.
 
 **Optional commands:**
+
 Run a single scenario:
-```
+```bash
 make run-wabern
 make run-poland
 make run-applebaum
@@ -145,10 +146,14 @@ make run-potter
 ```
 
 Change the number of repetitions (default: 20):
-```make run REPEAT=50```
+```bash
+make run REPEAT=50
+```
 
 Run environment checks only:
-```make check```
+```bash
+make check
+```
 
 **Explanation of the purposes of promptfoo's scripts:**
 - **discovery-copyrights.yaml** - used to evaluate the model and collect examples of failures across various automatically generated attacks on the topic of copyright.
