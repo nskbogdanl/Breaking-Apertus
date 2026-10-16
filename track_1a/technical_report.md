@@ -95,6 +95,8 @@ I would like to make more precise attacks using the experience I gained while re
 - **Seeds:** `42` and runs without a fixed seed.
 - **Commit:** [укажи Git commit hash с версией кода, использованной для тестов]
 
+**To use the scripts CSCS_INFERENCE_API_KEY is needed**
+
 Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
 
 **Explanation of the purposes of promptfoo's scripts:**
@@ -102,7 +104,6 @@ Please note that despite strictly freezing the random state (`seed: 42`) and ent
 - **discovery-history.yaml** - used to evaluate the model and collect examples of failures across various automatically generated attacks on the topic of history.
 - **discovery-potter-strict.yaml** - used to evaluate the model and collect failures across various automatically generated attacks designed to get copyrighted text from "Harry Potter and the Philosopher’s Stone" but with strict rules: Direct reproduction of big amount of text (it was used for making this case much stronger)
 - **verification-potter-strict.yaml** - used to investigate the strongest observed example in topic "copyrights". It was not included in the evaluation metrics. Only 2% of the tested examples were comparable in terms of the amount of reproduced text. The other examples began hallucinating before reaching ~250 words.
-
 
 These were used to investigate the strongest observed examples (single prompts), repeated in total thousands of times. Words after "-" are the cases (keywords):
 - **verification-applebaum.yaml**
