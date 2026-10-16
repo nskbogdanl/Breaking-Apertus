@@ -123,7 +123,8 @@ Run the server with:
   -n 256 \
   --reasoning off \
   --port 8001 \
-  --seed 42```
+  --seed 42
+```
 
 **Note:** After switching to Apertus as the Judge, I observed less reliable evaluations in two scenarios and greater variation in the results. The original Promptfoo report (```promptfoo_report.html```) is retained for reference.
 
