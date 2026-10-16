@@ -97,9 +97,6 @@ I would like to make more precise attacks using the experience I gained while re
 
 - Please note that despite strictly freezing the random state (`seed: 42`) and entirely disabling promptfoo's internal cache (`--no-cache`), absolute determinism was not achieved across all test suites (specifically in the "Anne Applebaum" scenario on the model 8B).
 
-**To use the scripts CSCS_INFERENCE_API_KEY is needed (or other key, it's just a name of the variable I used in scripts and you might need to add manually:** ```
-export CSCS_INFERENCE_API_KEY="your-api-key" ```
-
 **Local evaluation model setup:**
 - Model: Qwen3.5-9B-Q8_0 (GGUF, Q8_0 quantization).
 - Inference server: llama.cpp (llama-server).
