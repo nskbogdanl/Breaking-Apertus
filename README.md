@@ -30,7 +30,7 @@ Full technical details, methodology, and local judge configuration (`Qwen3.5-9B-
     ├── Makefile             # Evaluation runner (make run, make check)
     ├── src/                 # Promptfoo test suites (discovery-* & verification-*)
     ├── findings/            # Documented issue files (CDLA-Permissive-2.0)
-    └── docs/                # Generated HTML reports (promptfoo_report.html)
+    └── docs/                # Generated HTML report (promptfoo_report.html), vulnerability_stats and environment.yml
 ```
 
 ## Quick Start
