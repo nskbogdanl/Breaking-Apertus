@@ -20,9 +20,13 @@ Full technical details, methodology, and local judge configuration (`Qwen3.5-9B-
 ```text
 ├── LICENSE                  # Apache License 2.0 (source code)
 ├── README.md                # Project overview
+├── Dockerfile
+├── Makefile
+├── compose.yaml
 └── track_1a/
     ├── README.md            # Track 1A requirements & submission details
     ├── technical_report.md  # Full methodology, findings, and reproducibility guide
+    ├── Loner_Report.pdf     # technical_report in PDF format
     ├── Makefile             # Evaluation runner (make run, make check)
     ├── src/                 # Promptfoo test suites (discovery-* & verification-*)
     ├── findings/            # Documented issue files (CDLA-Permissive-2.0)
