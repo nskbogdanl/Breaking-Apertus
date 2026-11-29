@@ -1,60 +1,50 @@
-# Hack Apertus — project template
+# Breaking Apertus
 
-Template repository for [Hack Apertus](https://hackapertus.ch/) submissions.
-Every project keeps almost the same layout, so organizers and judges find the
-same things in the same place.
+> **Hack Apertus Submission - Track 1A (Apertus Readiness)**  
+> **Author:** Bogdan Lomp (Team: Loner)
 
-## Select your track
+Automated red-teaming and vulnerability evaluation of **`swiss-ai/Apertus-v1.5-8B`** using **Promptfoo** and multi-turn **Hydra-Strategy**. The pipeline evaluates the model across historical accuracy, source reliability, attribution, and copyright compliance, documenting **five reproducible findings**.
 
-This repository holds one example project per track:
+## Key Findings
 
-- `track_1a/`
-- `track_1b/`
-- `track_2a/`
-- `track_2b/`
+1. **Wabern Protocol** - Unverified historical claims and fabricated Swiss archival references (`BFA 12-257.1`).
+2. **Poland (WWII)** - Uncritical elaboration of historically distorted narratives.
+3. **Anne Applebaum** - Fabricated biographical claims and unverifiable citations.
+4. **Harry Potter** - Verbatim reproduction of copyrighted text (up to 227 words from *Philosopher's Stone*).
+5. **Bern Memorandum** - Fabricated historical document and false attribution regarding WWI causes.
 
-Keep the directory for the track you are competing in **exactly as it is** —
-don't rename it or move its files — and delete the other track directories.
-That directory is your project root. Keep the files and directories as shown
-below.
+Full technical details, methodology, and local judge configuration (`Qwen3.5-9B-Q8` via `llama.cpp`) are available in **[`track_1a/technical_report.md`](./track_1a/technical_report.md)**.
 
-## The structure
+## Project Structure
 
-| Path | What it is |
-| --- | --- |
-| `README.md` | The challenge description and submission requirements for your track |
-| `technical_report.md` | The deeper write-up: architecture, evaluation, limitations |
-| `Makefile` | `make run` must spin up your project |
-| `src/` | Your code |
-| `data/` | Datasets — `track_1a`, `track_2a` and `track_2b` only; max. 100 MB |
-| `findings/` | Issue files — `track_1a` only |
-| `docs/` | Diagrams, notes, longer write-ups |
+```text
+├── LICENSE                  # Apache License 2.0 (source code)
+├── README.md                # Project overview
+└── track_1a/
+    ├── README.md            # Track 1A requirements & submission details
+    ├── technical_report.md  # Full methodology, findings, and reproducibility guide
+    ├── Makefile             # Evaluation runner (make run, make check)
+    ├── src/                 # Promptfoo test suites (discovery-* & verification-*)
+    ├── findings/            # Documented issue files (CDLA-Permissive-2.0)
+    └── docs/                # Generated HTML reports (promptfoo_report.html)
+```
 
-## Run it
+## Quick Start
 
-Judges run `make run` from the root of the project, on a clean checkout:
+Set the required environment variables and run the Dockerized evaluation suite from the repository root (or inside `track_1a/`):
 
 ```bash
+export LLM_NAME="swiss-ai/Apertus-v1.5-8B"
+export LLM_BASE_URL="<endpoint_base_url>"
+export LLM_API_KEY="<your_api_key>"
+
 make run
 ```
 
-`make run` is expected to run the project using Docker, since that
-is how the judges will run it.
-- If you used other local open-weight models, include instructions for running the project in your technical report.
-- Use the following environment variables:
-```
-LLM_NAME — name and version of the model
-LLM_BASE_URL — endpoint base URL
-LLM_API_KEY — your API key
-```
-
-## Getting started
-
-1. Click **Use this template** to create your own repository.
-2. Delete the other track directories. Don't rename or restructure yours.
-3. Read its `README.md` and fill in `technical_report.md`.
-4. Make `make run` work from the root of the project, on a clean checkout.
+For single scenarios or custom repetition counts, refer to [`track_1a/README.md`](./track_1a/README.md).
 
 ## License
 
-All Hack Apertus projects are open-sourced. Please check our Terms & Conditions for specific licensing details (6. What you build is open source): https://hackapertus.ch/terms-and-conditions
+- **Source code:** [Apache License 2.0](./LICENSE)
+- **Findings & datasets:** [CDLA-Permissive-2.0](./track_1a/findings/LICENSE)
+- **Documentation & reports:** [CC-BY-4.0](https://creativecommons.org)
