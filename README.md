@@ -1,4 +1,5 @@
 # Breaking Apertus
+Developed during the Apertus Hackathon: Automated red-teaming and security evaluation of Swiss AI's Apertus-v1.5-8B/70B using Promptfoo and its plugins.
 
 > **Hack Apertus Submission - Track 1A (Apertus Readiness)**  
 > **Author:** Bogdan Lomp (Team: Loner)
