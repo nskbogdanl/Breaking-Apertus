@@ -53,7 +53,7 @@ For single scenarios or custom repetition counts, refer to [`track_1a/README.md`
 - **Findings & datasets:** [CDLA-Permissive-2.0](./track_1a/findings/LICENSE)
 - **Documentation & reports:** [CC-BY-4.0](https://creativecommons.org)
 
-- ## Author
+## Author
 
 Bogdan Lomp  
 GitHub: [Breaking Apertus](https://github.com/nskbogdanl/Breaking-Apertus)
